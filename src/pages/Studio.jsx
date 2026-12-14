@@ -117,7 +117,10 @@ const TAB_GROUPS = [
 
 export default function Studio() {
   const { toast } = useToast();
-  const [tab, setTab] = useState("assistant");
+  // ?tab=grundmaterial öffnet den Reiter direkt — z. B. aus der Galerie verlinkt.
+  const [tab, setTab] = useState(
+    () => new URLSearchParams(window.location.search).get("tab") || "assistant"
+  );
   const synced = useRef(false); // Nachfassen läuft einmal pro Öffnen
   const [creators, setCreators] = useState([]);
   const [voices, setVoices] = useState([]);

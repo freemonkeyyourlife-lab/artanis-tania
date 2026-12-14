@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Loader2, LayoutGrid, Images, Film, ArrowLeft } from "lucide-react";
+import { Loader2, LayoutGrid, Images, Film, ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { chipCls } from "@/lib/narratorUi";
 import GalerieDropZone from "@/components/galerie/GalerieDropZone";
@@ -139,6 +139,24 @@ export default function MeineGalerie() {
       </div>
 
       <TeaserSection />
+
+      {/* Ganzes Profil von außen: Bilder, Chats und Text in einem Rutsch. */}
+      <Link
+        to="/studio?tab=grundmaterial"
+        className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl glass border-2 border-border px-5 py-4"
+      >
+        <span>
+          <span className="block text-[14px] font-bold text-foreground">
+            Ganzes Profil importieren — z. B. von JOI
+          </span>
+          <span className="block text-[12px] font-semibold text-muted-foreground">
+            Ordner mit allen Bildern, Chat-Exporte (.txt, .json, .html) und Profiltext zusammen ablegen.
+          </span>
+        </span>
+        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-btn text-[13px] font-bold text-foreground">
+          Zum Import <ArrowRight className="w-4 h-4" />
+        </span>
+      </Link>
 
       <GalerieDropZone onUpload={upload} busy={busy} />
 
