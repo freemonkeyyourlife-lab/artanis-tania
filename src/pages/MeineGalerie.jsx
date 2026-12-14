@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Loader2, LayoutGrid, Images, Film, ArrowLeft, ArrowRight, Layers } from "lucide-react";
+import { Loader2, LayoutGrid, Images, Film, ArrowLeft, ArrowRight, Layers, Boxes } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { chipCls } from "@/lib/narratorUi";
 import GalerieDropZone from "@/components/galerie/GalerieDropZone";
@@ -134,6 +134,12 @@ export default function MeineGalerie() {
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-btn glass-btn-accent text-[14px] font-bold"
           >
             <Layers className="w-4 h-4" /> Blanko-Seite
+          </Link>
+          <Link
+            to="/uebersicht"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-btn text-[14px] font-bold text-foreground"
+          >
+            <Boxes className="w-4 h-4" /> Baukasten
           </Link>
           <Link
             to="/studio"

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Loader2, Plus, Save, ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Loader2, Plus, Save, ChevronLeft, ChevronRight, Trash2, Boxes } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   KINDS,
@@ -113,6 +114,9 @@ export default function SeitenBau() {
           <button onClick={() => go(index + 1)} disabled={index < 0 || index >= pages.length - 1} className="glass-btn rounded-full p-2 text-foreground disabled:opacity-40">
             <ChevronRight className="h-4 w-4" />
           </button>
+          <Link to="/uebersicht" className="inline-flex items-center gap-1.5 rounded-full glass-btn px-3 py-2 text-[12px] font-bold text-foreground">
+            <Boxes className="h-3.5 w-3.5" /> Baukasten
+          </Link>
           <button onClick={addPage} className="inline-flex items-center gap-1.5 rounded-full glass-btn px-3 py-2 text-[12px] font-bold text-foreground">
             <Plus className="h-3.5 w-3.5" /> Neue Seite
           </button>

@@ -1,0 +1,103 @@
+import {
+  Images,
+  Layers,
+  Users,
+  Mic,
+  MessageSquare,
+  HeartHandshake,
+  GraduationCap,
+  Euro,
+  Sparkles,
+  ListTree,
+  Volume2,
+  Gamepad2,
+} from "lucide-react";
+
+// Der Baukasten: jedes Werkzeug, das es gibt — was es ist, wo es liegt und
+// wie man es benutzt. Nur Wege, die wirklich da sind.
+export const KASTEN = [
+  {
+    title: "Bilder ablegen",
+    icon: Images,
+    path: "/galerie",
+    what: "Deine Bilder und Videos, alle an einem Ort.",
+    how: ["Oben in die Ablage ziehen oder klicken.", "Am Griff sortieren.", "Mülleimer löscht endgültig."],
+  },
+  {
+    title: "Seiten bauen",
+    icon: Layers,
+    path: "/seitenbau",
+    what: "Eine Blanko-Seite, Seite für Seite.",
+    how: ["Baustein links hinzufügen.", "Im Blatt ziehen, drehen, Größe ändern.", "Rechts Ebene und Stimme, dann speichern."],
+  },
+  {
+    title: "Charaktere",
+    icon: Users,
+    path: "/charakter",
+    what: "Wer mitspielt: Aussehen, Wesen, Neigungen.",
+    how: ["Neuen Charakter anlegen.", "Bilder aus der Galerie zuweisen.", "Stimme und Neigungen eintragen."],
+  },
+  {
+    title: "Stimmen",
+    icon: Mic,
+    path: "/stimmen",
+    what: "Deine Stimmen und die geklonten Stimmen.",
+    how: ["Aufnahme hochladen oder einsprechen.", "Klonen lassen.", "Am Charakter auswählen."],
+  },
+  {
+    title: "Chats",
+    icon: MessageSquare,
+    path: "/messages",
+    what: "Der direkte Austausch, mit Rolle und Grundsetting.",
+    how: ["Rolle und Grundsetting oben wählen.", "Schreiben oder sprechen.", "Verlauf bleibt gespeichert."],
+  },
+  {
+    title: "Sitzungen",
+    icon: HeartHandshake,
+    path: "/therapy",
+    what: "Geführte Sitzungen mit Therapeutin und Gästen.",
+    how: ["Setup wählen: Modus, Intensität, Besetzung.", "Sitzung starten oder Geheimcode teilen.", "Zusammenfassung am Ende."],
+  },
+  {
+    title: "Training",
+    icon: GraduationCap,
+    path: "/trainingszentrale",
+    what: "Bildersets für dein eigenes Modell.",
+    how: ["Set anlegen und Bilder sammeln.", "Gesicht festlegen, Fremdes ausschließen.", "Training starten und Status ansehen."],
+  },
+  {
+    title: "Verkaufen",
+    icon: Euro,
+    path: "/verkauf",
+    what: "Pakete, Preise und was verkauft wurde.",
+    how: ["Paket mit Preis anlegen.", "Zahlungslink erzeugen.", "Umsatz im Verkauf ansehen."],
+  },
+  {
+    title: "Ergebnisse",
+    icon: Sparkles,
+    path: "/resultate",
+    what: "Neu erzeugte Bilder, sortiert nach Vorlage.",
+    how: ["Vorlage und Modell wählen.", "Bilder erzeugen lassen.", "Gute Bilder in die Galerie schicken."],
+  },
+  {
+    title: "Menü und Ordnung",
+    icon: ListTree,
+    path: "/struktur",
+    what: "Was oben in der Leiste steht und wo es hinführt.",
+    how: ["Struktur ansehen.", "Im Leitstand sortieren.", "Arbeitspapier als Word mitnehmen."],
+  },
+  {
+    title: "Vorlesen",
+    icon: Volume2,
+    path: "/vorleser",
+    what: "Text in gesprochene Stimme verwandeln.",
+    how: ["Text einfügen.", "Stimme wählen.", "Anhören und behalten."],
+  },
+  {
+    title: "Spielbar",
+    icon: Gamepad2,
+    path: "/spielbar",
+    what: "Deine Geschichte als Etappen zum Durchspielen.",
+    how: ["Etappen anlegen.", "Bild und Text je Etappe.", "Reihenfolge festlegen."],
+  },
+];
