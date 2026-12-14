@@ -6,7 +6,7 @@ import { Image } from "@/components/ui/image";
 
 // Das Raster: jedes Bild und Video lässt sich am Griff ziehen, mit einem Klick
 // endgültig löschen. Was mehrfach vorkommt, ist als gleich markiert.
-export default function GalerieGrid({ items, onDelete, onMove, duplicates }) {
+export default function GalerieGrid({ items, onDelete, onMove, duplicates, onOpen }) {
   const onDragEnd = (res) => {
     if (!res?.destination || res.destination.index === res.source.index) return;
     onMove?.(res.draggableId, res.destination.index);
@@ -31,7 +31,8 @@ export default function GalerieGrid({ items, onDelete, onMove, duplicates }) {
                       ref={dragProvided.innerRef}
                       {...dragProvided.draggableProps}
                       {...dragProvided.dragHandleProps}
-                      title="Ziehen zum Sortieren"
+                      onClick={() => onOpen?.(i)}
+                      title="Klick = Großansicht · Ziehen = sortieren"
                       className={cn(
                         "group relative aspect-[3/4] rounded-xl overflow-hidden bg-elevated border-2 touch-none cursor-grab active:cursor-grabbing",
                         dragSnapshot.isDragging ? "border-primary shadow-2xl z-10" : "border-border"

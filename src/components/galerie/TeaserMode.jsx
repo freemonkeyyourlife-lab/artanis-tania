@@ -10,6 +10,7 @@ import {
   uploadTon,
   saveTrailer,
 } from "@/lib/teaserMode";
+import { loadVorgaben, loadAuswahl, clearAuswahl } from "@/lib/teaserVorgaben";
 
 const fieldCls =
   "w-full rounded-xl bg-elevated border-2 border-border px-3 py-2 text-[14px] font-semibold text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary";
@@ -17,11 +18,13 @@ const fieldCls =
 // Teaser-Modus: Dauer, Ton und Schnitt-Art — den Rest baut er sich selbst aus
 // deinen Medien zusammen.
 export default function TeaserMode({ onSaved, onClose }) {
+  const [vorgaben] = useState(() => loadVorgaben());
+  const [auswahl, setAuswahl] = useState(() => loadAuswahl());
   const [pool, setPool] = useState([]);
-  const [min, setMin] = useState("0");
-  const [sek, setSek] = useState("30");
-  const [schnitt, setSchnitt] = useState("SCHNELL");
-  const [ton, setTon] = useState("");
+  const [min, setMin] = useState(String(Math.floor(vorgaben.dauer / 60)));
+  const [sek, setSek] = useState(String(vorgaben.dauer % 60));
+  const [schnitt, setSchnitt] = useState(vorgaben.schnitt);
+  const [ton, setTon] = useState(vorgaben.ton || "");
   const [tonFile, setTonFile] = useState(null);
   const [tonUrl, setTonUrl] = useState("");
   const [shots, setShots] = useState([]);
@@ -44,7 +47,9 @@ export default function TeaserMode({ onSaved, onClose }) {
         setTonUrl(url);
         setTonFile(null);
       }
-      const clips = pickClips(pool, schnitt);
+      const clips = auswahl.length
+        ? auswahl.map((a) => ({ url: a.url, mediaType: a.mediaType }))
+        : pickClips(pool, schnitt);
       setShots(buildShots({ clips, dauer, schnitt }));
     } finally {
       setBuilding(false);
@@ -132,16 +137,30 @@ export default function TeaserMode({ onSaved, onClose }) {
 
           <button
             onClick={build}
-            disabled={building || !pool.length}
+            disabled={building || (!pool.length && !auswahl.length)}
             className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full glass-btn glass-btn-accent text-[14px] font-bold disabled:opacity-50"
           >
             {building ? <Loader2 className="w-4 h-4 animate-spin" /> : <Wand2 className="w-4 h-4" />}
             {building ? "Wird gebaut …" : "Automatisch bauen"}
           </button>
-          {!pool.length && (
+          {!pool.length && !auswahl.length && (
             <p className="text-[12px] font-semibold text-muted-foreground">
               Noch kein Material — lade unten zuerst Bilder oder Videos hoch.
             </p>
+          )}
+
+          {auswahl.length > 0 && (
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-elevated border-2 border-border px-3 py-2">
+              <span className="text-[12px] font-bold text-foreground">
+                {auswahl.length} aus deiner Auswahl
+              </span>
+              <button
+                onClick={() => setAuswahl(clearAuswahl())}
+                className="text-[12px] font-bold text-muted-foreground hover:text-destructive"
+              >
+                Auswahl leeren
+              </button>
+            </div>
           )}
         </div>
 

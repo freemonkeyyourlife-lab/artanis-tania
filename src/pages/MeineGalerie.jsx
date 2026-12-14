@@ -6,6 +6,7 @@ import { chipCls } from "@/lib/narratorUi";
 import GalerieDropZone from "@/components/galerie/GalerieDropZone";
 import GalerieGrid from "@/components/galerie/GalerieGrid";
 import TeaserSection from "@/components/galerie/TeaserSection";
+import GalerieLightbox from "@/components/galerie/GalerieLightbox";
 import {
   loadGaleriePage,
   uploadGalerieFiles,
@@ -28,6 +29,7 @@ export default function MeineGalerie() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [total, setTotal] = useState(0);
+  const [openIndex, setOpenIndex] = useState(null);
   const sentinel = useRef(null);
 
   const loadPage = useCallback(
@@ -166,7 +168,26 @@ export default function MeineGalerie() {
           </p>
         </div>
       ) : (
-        <GalerieGrid items={items} onDelete={remove} onMove={move} duplicates={duplicates} />
+        <GalerieGrid
+          items={items}
+          onDelete={remove}
+          onMove={move}
+          duplicates={duplicates}
+          onOpen={setOpenIndex}
+        />
+      )}
+
+      {openIndex !== null && (
+        <GalerieLightbox
+          items={items}
+          index={openIndex}
+          onIndex={setOpenIndex}
+          onClose={() => setOpenIndex(null)}
+          onDelete={(item) => {
+            remove(item);
+            setOpenIndex(null);
+          }}
+        />
       )}
 
       <div ref={sentinel} className="h-10" />

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Plus, Loader2, Wand2 } from "lucide-react";
+import { Plus, Loader2, Wand2, Settings2 } from "lucide-react";
 import TeaserForm from "@/components/galerie/TeaserForm";
 import TeaserMode from "@/components/galerie/TeaserMode";
+import TeaserVorgaben from "@/components/galerie/TeaserVorgaben";
 import TeaserRow from "@/components/galerie/TeaserRow";
 import { loadTeaser, deleteTeaser } from "@/lib/teaser";
 
@@ -11,6 +12,7 @@ export default function TeaserSection() {
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
   const [modeOpen, setModeOpen] = useState(false);
+  const [vorgabenOpen, setVorgabenOpen] = useState(false);
 
   useEffect(() => {
     loadTeaser()
@@ -34,6 +36,13 @@ export default function TeaserSection() {
         </div>
         <div className="flex items-center gap-2">
           <button
+            onClick={() => setVorgabenOpen((v) => !v)}
+            title="Vorgaben für den Teaser"
+            className="w-11 h-11 rounded-full glass-btn text-foreground flex items-center justify-center"
+          >
+            <Settings2 className="w-4 h-4" />
+          </button>
+          <button
             onClick={() => setModeOpen((v) => !v)}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-btn glass-btn-accent text-[13px] font-bold"
           >
@@ -47,6 +56,8 @@ export default function TeaserSection() {
           </button>
         </div>
       </div>
+
+      {vorgabenOpen && <TeaserVorgaben onClose={() => setVorgabenOpen(false)} />}
 
       {modeOpen && (
         <TeaserMode
