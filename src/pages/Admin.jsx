@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";
-import { Radio, Upload, FileText, Sparkles, MessageSquare, Inbox, TrendingUp, Users, ArrowBigUp } from "lucide-react";
+import { Radio, Upload, FileText, Sparkles, MessageSquare, Inbox, TrendingUp, Users, ArrowBigUp, Home } from "lucide-react";
 import StatusBadge from "@/components/StatusBadge";
 import UserInvite from "@/components/admin/UserInvite";
 import PurchaseRequests from "@/components/admin/PurchaseRequests";
@@ -57,6 +57,7 @@ export default function Admin() {
 
   const quickActions = [
     { label: "Live gehen", icon: Radio, color: "bg-red-500/20 text-red-400", to: "/live" },
+    { label: "Startseite-Archiv", icon: Home, color: "bg-primary/20 text-primary", to: "/admin/startseite" },
     { label: "Raum anlegen", icon: Radio, color: "bg-primary/20 text-primary", to: "/call" },
     { label: "Hochladen", icon: Upload, color: "bg-blue-500/20 text-blue-400", to: "/studio" },
     { label: "Neue Story", icon: FileText, color: "bg-emerald-500/20 text-emerald-400", to: "/studio" },

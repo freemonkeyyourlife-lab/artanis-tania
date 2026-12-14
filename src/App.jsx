@@ -8,13 +8,13 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
 import Home from '@/pages/Home';
+import AdminStart from '@/pages/AdminStart';
 import Artanis from '@/pages/Artanis';
 import Tania from '@/pages/Tania';
 import Couple from '@/pages/Couple';
 import Admin from '@/pages/Admin';
 import Layout from '@/components/Layout';
 import AgeGate from '@/components/AgeGate';
-import LustGate from '@/components/LustGate';
 import Explore from '@/pages/Explore';
 import Videos from '@/pages/Videos';
 import Photos from '@/pages/Photos';
@@ -165,8 +165,8 @@ const AuthenticatedApp = () => {
       <Route path="/betreiber" element={<BetreiberStudio />} />
       {/* Das Chat-Modul läuft ohne Rahmen der Plattform — eigenständig und einbettbar. */}
       <Route path="/chatmodul" element={<ChatModul />} />
+      <Route path="/" element={<Home />} />
       <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
         <Route path="/artanis" element={<Artanis />} />
         <Route path="/tania" element={<Tania />} />
         <Route path="/couple" element={<Couple />} />
@@ -219,6 +219,7 @@ const AuthenticatedApp = () => {
           Layout: eigene Hülle, nur Besitzerin (admin). */}
       <Route element={<PrivateBuild />}>
         <Route path="/admin" element={<Admin />} />
+        <Route path="/admin/startseite" element={<AdminStart />} />
         <Route path="/externes-studio" element={<ExternalStudioPage />} />
         <Route path="/dock" element={<Dock />} />
         <Route path="/baukasten" element={<Baukasten />} />
@@ -259,7 +260,6 @@ function App() {
           <ScrollToTop />
           <CallProvider>
             <AgeGate />
-            <LustGate />
             <AuthenticatedApp />
           </CallProvider>
         </Router>
