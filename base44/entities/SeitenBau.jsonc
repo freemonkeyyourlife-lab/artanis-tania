@@ -1,0 +1,121 @@
+{
+  "name": "SeitenBau",
+  "type": "object",
+  "properties": {
+    "nummer": {
+      "type": "number",
+      "default": 1,
+      "description": "Welche Seite es ist \u2014 Seite 1, Seite 2, Seite 3."
+    },
+    "titel": {
+      "type": "string",
+      "description": "Wie die Seite hei\u00dft."
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "HOCH",
+        "QUER",
+        "QUADRAT"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "HOCH",
+      "description": "Die Form der Seite: hoch, quer oder quadratisch."
+    },
+    "hintergrund": {
+      "type": "string",
+      "description": "Bild oder Farbe im Hintergrund der Seite."
+    },
+    "elements": {
+      "type": "array",
+      "default": [],
+      "description": "Alles, was auf der Seite liegt: Bilder, Quadrate, Rechtecke, Kreise, Text \u2014 je mit Ebene, Lage, Drehung und eigener Stimme.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "w": {
+            "type": "number"
+          },
+          "h": {
+            "type": "number"
+          },
+          "rot": {
+            "type": "number"
+          },
+          "layer": {
+            "type": "number"
+          },
+          "fixTop": {
+            "type": "boolean"
+          },
+          "url": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "fontSize": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notiz": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "nummer"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
