@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Plus, Loader2 } from "lucide-react";
+import { Plus, Loader2, Wand2 } from "lucide-react";
 import TeaserForm from "@/components/galerie/TeaserForm";
+import TeaserMode from "@/components/galerie/TeaserMode";
 import TeaserRow from "@/components/galerie/TeaserRow";
 import { loadTeaser, deleteTeaser } from "@/lib/teaser";
 
@@ -9,6 +10,7 @@ export default function TeaserSection() {
   const [teasers, setTeasers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
+  const [modeOpen, setModeOpen] = useState(false);
 
   useEffect(() => {
     loadTeaser()
@@ -30,13 +32,28 @@ export default function TeaserSection() {
             Deine Teaser: Art, Dauer und Ton auf einen Blick.
           </p>
         </div>
-        <button
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-btn text-[13px] font-bold text-foreground"
-        >
-          <Plus className="w-4 h-4" /> Teaser
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setModeOpen((v) => !v)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-btn glass-btn-accent text-[13px] font-bold"
+          >
+            <Wand2 className="w-4 h-4" /> Teaser-Modus
+          </button>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-btn text-[13px] font-bold text-foreground"
+          >
+            <Plus className="w-4 h-4" /> Teaser
+          </button>
+        </div>
       </div>
+
+      {modeOpen && (
+        <TeaserMode
+          onSaved={(rec) => setTeasers((prev) => [rec, ...prev])}
+          onClose={() => setModeOpen(false)}
+        />
+      )}
 
       {open && (
         <TeaserForm

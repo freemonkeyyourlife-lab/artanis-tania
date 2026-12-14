@@ -25,6 +25,42 @@
       "default": "SZENE",
       "description": "Was es ist \u2014 wie die Genre-Angabe bei einem Filmteaser."
     },
+    "schnitt": {
+      "type": "string",
+      "enum": [
+        "SCHNELL",
+        "RUHIG",
+        "WEICH",
+        "AUFBAU"
+      ],
+      "enumColors": [
+        "red",
+        "green",
+        "blue",
+        "purple"
+      ],
+      "default": "SCHNELL",
+      "description": "Schnitt-Art des Trailers."
+    },
+    "clips": {
+      "type": "array",
+      "default": [],
+      "description": "Die automatisch gebaute Schnittfolge: welches Bild oder Video, wie lange.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "ms": {
+            "type": "number"
+          }
+        }
+      }
+    },
     "dauer": {
       "type": "number",
       "default": 0,
