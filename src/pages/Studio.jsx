@@ -51,6 +51,7 @@ import Mischpult from "@/components/charakter/Mischpult";
 import StudioExportAll from "@/components/studio/StudioExportAll";
 import ShareLinkManager from "@/components/share/ShareLinkManager";
 import TestAccessBoard from "@/components/owner/TestAccessBoard";
+import Grundmaterial from "@/components/studio/Grundmaterial";
 
 const personaLabel = (t) =>
   t === "SOLO_MALE" ? "Mann" : t === "COUPLE" ? "Paar" : t === "SHEMALE" ? "Shemale" : t === "GROUP" ? "Gruppe" : "Frau";
@@ -75,6 +76,7 @@ const TAB_GROUPS = [
       { id: "sandbox", label: "Prompt-Sandbox" },
       { id: "bottraining", label: "Bot-Training" },
       { id: "concierge", label: "Concierge-Stimme" },
+      { id: "grundmaterial", label: "Grundmaterial" },
       { id: "content", label: "Inhalte & Preise" },
     ],
   },
@@ -295,6 +297,7 @@ export default function Studio() {
       {tab === "requestlog" && <RequestLog />}
       {tab === "stories" && <StoryManager creators={creators} />}
       {tab === "topics" && <TopicManager />}
+      {tab === "grundmaterial" && <Grundmaterial />}
       {tab === "content" && <ContentManager creators={creators} />}
       {tab === "live" && <LiveManager />}
       {tab === "contests" && <ContestManager />}

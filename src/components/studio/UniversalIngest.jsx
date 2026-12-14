@@ -6,7 +6,7 @@ import { storeFile, storeLink, kindFromName } from "@/lib/quelleArchive";
 // Ein Eingang für alles: Dateien, ganze Ordner, Links und Lesezeichen per
 // Drag-and-Drop oder Eingabe — alles landet im Archiv (Quelle). Von dort
 // holt man es sich später für jeden Zweck, statt hundert Upload-Wege zu pflegen.
-export default function UniversalIngest({ onIngested }) {
+export default function UniversalIngest({ onIngested, tag = "" }) {
   const { toast } = useToast();
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(0);
@@ -31,7 +31,7 @@ export default function UniversalIngest({ onIngested }) {
     setDone(0);
     let ok = 0;
     for (const { file, folder } of list) {
-      const folderName = folder || folderHint || topFolderOf(file);
+      const folderName = folder || folderHint || tag || topFolderOf(file);
       try {
         await storeFile(file, { folderName });
         ok += 1;
@@ -52,7 +52,7 @@ export default function UniversalIngest({ onIngested }) {
     if (!urls.length) return 0;
     let ok = 0;
     for (const u of urls) {
-      try { await storeLink(u); ok += 1; } catch { /* überspringen */ }
+      try { await storeLink(u, { tags: tag ? [tag] : [] }); ok += 1; } catch { /* überspringen */ }
     }
     return ok;
   };
@@ -128,7 +128,9 @@ export default function UniversalIngest({ onIngested }) {
           {busy ? `Archiviere … ${done}/${total || "?"}` : "Dateien, Ordner, Links oder Lesezeichen ablegen"}
         </span>
         <span className="text-xs text-muted-foreground">
-          Alles landet im Archiv (stored privately) — später für jede Nutzung verfügbar.
+          {tag
+            ? `Alles landet im Archiv unter „${tag}" (stored privately) — später für jede Nutzung verfügbar.`
+            : "Alles landet im Archiv (stored privately) — später für jede Nutzung verfügbar."}
         </span>
         <div className="mt-2 flex flex-wrap justify-center gap-2">
           <button
