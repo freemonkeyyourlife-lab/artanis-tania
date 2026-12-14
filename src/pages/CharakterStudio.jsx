@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-import { Plus, ArrowLeft, Palette as PaletteIcon, Blocks, Download } from "lucide-react";
+import { Plus, ArrowLeft, Palette as PaletteIcon, Blocks, Download, Link2 } from "lucide-react";
 import CharacterSheet from "@/components/charakter/CharacterSheet";
 import CharacterTile from "@/components/charakter/CharacterTile";
+import CharakterPerLink from "@/components/charakter/CharakterPerLink";
 import { PALETTE } from "@/lib/palette";
 
 // Die Charakter-Werkstatt: Figuren anlegen und pflegen. David und Gäste füllen
@@ -15,6 +16,7 @@ export default function CharakterStudio() {
   const [voices, setVoices] = useState([]);
   const [modules, setModules] = useState([]);
   const [sheet, setSheet] = useState(null); // null | {} | character
+  const [linkOpen, setLinkOpen] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const load = async () => {
@@ -83,10 +85,19 @@ export default function CharakterStudio() {
         <Link to="/botimport" className="glass-btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px]">
           <Download className="h-4 w-4" /> Bot / Agent importieren
         </Link>
+        <button onClick={() => setLinkOpen((v) => !v)} className="glass-btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px]">
+          <Link2 className="h-4 w-4" /> Charakter per Link
+        </button>
         <Link to="/mitmachen" className="glass-btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px]">
           Mitmachen — Co-Creation
         </Link>
       </div>
+
+      {linkOpen && (
+        <div className="mt-4">
+          <CharakterPerLink onImported={load} onClose={() => setLinkOpen(false)} />
+        </div>
+      )}
 
       {sheet && (
         <div className="mt-6">
