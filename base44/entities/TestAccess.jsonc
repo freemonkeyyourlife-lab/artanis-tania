@@ -1,0 +1,83 @@
+{
+  "name": "TestAccess",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Wie der Zugang hei\u00dft \u2014 z. B. 'Joy \u2013 Testprofil A'."
+    },
+    "platform": {
+      "type": "string",
+      "description": "Wo der Zugang liegt \u2014 Joy, ChatGPT, eigene App, RunPod \u2026"
+    },
+    "email": {
+      "type": "string",
+      "description": "Die E-Mail, mit der der Zugang l\u00e4uft. Wird automatisch einer Person zugeordnet."
+    },
+    "identity": {
+      "type": "string",
+      "description": "Wer ist wer \u2014 z. B. 'Testprofil devot', 'Vanessa', 'Admin'."
+    },
+    "loginUrl": {
+      "type": "string",
+      "description": "Wohin 'Rein' f\u00fchrt \u2014 die Anmeldeseite des Zugangs."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "FUNKTIONIERT",
+        "TEILWEISE",
+        "FUNKTIONIERT_NICHT",
+        "OFFEN"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red",
+        "gray"
+      ],
+      "default": "OFFEN",
+      "description": "Was du beim Ausgeben gesehen hast: geht es, geht es halb, geht es nicht."
+    },
+    "cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Was der Zugang im Monat kostet (EUR)."
+    },
+    "note": {
+      "type": "string"
+    },
+    "avatar": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -50,6 +50,7 @@ import ReferenceModelManager from "@/components/studio/ReferenceModelManager";
 import Mischpult from "@/components/charakter/Mischpult";
 import StudioExportAll from "@/components/studio/StudioExportAll";
 import ShareLinkManager from "@/components/share/ShareLinkManager";
+import TestAccessBoard from "@/components/owner/TestAccessBoard";
 
 const personaLabel = (t) =>
   t === "SOLO_MALE" ? "Mann" : t === "COUPLE" ? "Paar" : t === "SHEMALE" ? "Shemale" : t === "GROUP" ? "Gruppe" : "Frau";
@@ -105,6 +106,7 @@ const TAB_GROUPS = [
       { id: "videomodels", label: "Video-KI" },
       { id: "models", label: "Bild-KI" },
       { id: "logbook", label: "KI-Logbuch" },
+      { id: "zugaenge", label: "Zugänge" },
       { id: "sharelinks", label: "Links & Teilen" },
       { id: "members", label: "Mitglieder" },
     ],
@@ -296,6 +298,7 @@ export default function Studio() {
       {tab === "content" && <ContentManager creators={creators} />}
       {tab === "live" && <LiveManager />}
       {tab === "contests" && <ContestManager />}
+      {tab === "zugaenge" && <TestAccessBoard />}
       {tab === "sharelinks" && <ShareLinkManager />}
       {tab === "members" && <MemberManager />}
 
