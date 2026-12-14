@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 import { buildNavGroups } from "@/components/nav/HeaderNav";
 import OwnerCorner from "@/components/owner/OwnerCorner";
 import SideNav from "@/components/nav/SideNav";
+import TopMenu from "@/components/nav/TopMenu";
+import NavVariantSwitch from "@/components/nav/NavVariantSwitch";
 import { base44 } from "@/api/base44Client";
 import InviteShareButton from "@/components/InviteShareButton";
 import { hasProAccess, localProActive } from "@/lib/proAccess";
@@ -200,13 +202,15 @@ export default function Layout() {
           </div>
 
           {/* MITTE: „Sag was du willst" — hier kommt die Erzählerin. */}
-          <div className="flex-1 min-w-0 flex justify-center">
+          <div className="flex-1 min-w-0 flex items-center justify-center gap-3">
+            <TopMenu groups={groups} font={navFont} waitingChats={waitingChats} />
             <WishButton />
           </div>
 
           {/* RECHTS: übersichtlich. Die Verwaltung steht genau einmal hier — in
               Gold, und nur der Besitzer sieht sie. */}
           <div className="flex items-center gap-2 lg:gap-3 flex-shrink-0">
+            {memberStatus === "OWNER" && <NavVariantSwitch />}
             <button
               onClick={openCall}
               title={callRunning ? "Zurück in den laufenden Video-Call" : "Video-Call starten"}
