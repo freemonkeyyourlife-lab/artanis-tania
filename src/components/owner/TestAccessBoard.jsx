@@ -1,13 +1,16 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Plus, ExternalLink, Copy, Check, Trash2, Pencil, Download, Mail, Euro } from "lucide-react";
+import { Plus, ExternalLink, Copy, Check, Trash2, Pencil, Download, Mail, Euro, Archive } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { statusOf, nameFromLink, isJoyLink } from "@/lib/testAccess";
+import { storeLink } from "@/lib/quelleArchive";
+import { useToast } from "@/components/ui/use-toast";
 import TestAccessForm from "@/components/owner/TestAccessForm";
 
 // Alle Zugänge auf einen Blick: wer ist wer, welche E-Mail gehört dazu, was
 // kostet es — und ob es beim Ausgeben funktioniert hat. Ein Klick rein.
 export default function TestAccessBoard() {
+  const { toast } = useToast();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState(null);
@@ -49,6 +52,18 @@ export default function TestAccessBoard() {
     } catch (e) {
       /* Kopieren blockiert */
     }
+  };
+
+  // Ein Zugang ist gleichzeitig Material: der Link wandert ins Grundmaterial,
+  // mit dem Namen des Zugangs als Herkunft.
+  const asMaterial = async (it) => {
+    if (!it.loginUrl) return;
+    await storeLink(it.loginUrl, {
+      name: it.name,
+      note: it.identity || it.note || "",
+      tags: [it.platform || "Material"].filter(Boolean),
+    });
+    toast({ title: "Als Material abgelegt", description: "Liegt jetzt im Grundmaterial." });
   };
 
   const importJoy = () => {
@@ -174,6 +189,15 @@ export default function TestAccessBoard() {
                         className="w-9 h-9 rounded-full bg-elevated border-2 border-border flex items-center justify-center text-muted-foreground hover:text-foreground"
                       >
                         {copied === it.id ? <Check className="w-4 h-4" /> : <Mail className="w-4 h-4" />}
+                      </button>
+                    )}
+                    {it.loginUrl && (
+                      <button
+                        onClick={() => asMaterial(it)}
+                        title="Als Material ablegen"
+                        className="w-9 h-9 rounded-full bg-elevated border-2 border-border flex items-center justify-center text-muted-foreground hover:text-primary"
+                      >
+                        <Archive className="w-4 h-4" />
                       </button>
                     )}
                     {it.loginUrl && (
