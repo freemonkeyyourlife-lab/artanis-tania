@@ -1,24 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Check, Loader2, Plus, Trash2, Upload, Wand2, Play, ArrowLeft } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { NARRATOR_GENDERS, NARRATOR_KINDS } from "@/lib/narratorStyle";
-import { inputCls, labelCls, chipCls, btnCls, btnAccentCls } from "@/lib/narratorUi";
+import { Loader2, Plus } from "lucide-react";
+import { chipCls, btnAccentCls } from "@/lib/narratorUi";
+import NarratorTopics from "@/components/narrator/NarratorTopics";
+import NarratorIdentityCard from "@/components/narrator/NarratorIdentityCard";
 import NarratorImageBlock from "@/components/narrator/NarratorImageBlock";
 import NarratorGalleryTab from "@/components/narrator/NarratorGalleryTab";
 import NarratorVideoBlock from "@/components/narrator/NarratorVideoBlock";
 import NarratorVoiceBlock from "@/components/narrator/NarratorVoiceBlock";
 import NarratorTextBlock from "@/components/narrator/NarratorTextBlock";
 import NarratorRegieBlock from "@/components/narrator/NarratorRegieBlock";
+import NarratorImportPanel from "@/components/narrator/NarratorImportPanel";
+import NarratorExportPanel from "@/components/narrator/NarratorExportPanel";
 import ConciergePanel from "@/components/studio/ConciergePanel";
-import VoiceTextArea from "@/components/voice/SpeakField";
-import AreaBar from "@/components/studio/AreaBar";
 
-// Die vier Blöcke, in denen sie fertig wird — plus der Story-Modus, in dem
-// zwei von ihnen abwechselnd durch die Geschichten führen.
-const TABS = [
-  { id: "bild", label: "Bild" },
-  { id: "galerie", label: "Galerie" },
+// Unter "Erweitern" liegt der Rest ihrer Möglichkeiten.
+const SUB_TABS = [
   { id: "video", label: "Video" },
   { id: "stimme", label: "Stimme" },
   { id: "text", label: "Text" },
@@ -32,7 +29,8 @@ export default function NarratorWorkbench() {
   const [list, setList] = useState([]);
   const [current, setCurrent] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState("bild");
+  const [tab, setTab] = useState("erstellen");
+  const [sub, setSub] = useState("video");
   const [identity, setIdentity] = useState({
     name: "",
     kind: "ERZAEHLERIN",
@@ -73,7 +71,7 @@ export default function NarratorWorkbench() {
     try {
       const rec = await base44.entities.Narrator.create({ name: "Neue Figur", order: Date.now() });
       await load(rec.id);
-      setTab("bild");
+      setTab("erstellen");
     } finally {
       setBusy(false);
     }
@@ -120,110 +118,64 @@ export default function NarratorWorkbench() {
 
   return (
     <div>
-      <AreaBar
-        area="gold"
-        title="Figuren"
-        subtitle="Oben entscheidest du, was du mit ihr machst — erstellen, importieren, erweitern oder direkt benutzen."
-        onNew={create}
-        newLabel="Erstellen"
-        actions={[
-          { label: "Importieren", to: "/botimport", icon: Upload },
-          { label: "Erweitern", to: "/charakter", icon: Wand2 },
-          { label: "Benutzen", to: "/chatmodul", icon: Play },
-          { label: "Zurück", to: "/studio", icon: ArrowLeft },
-        ]}
-      />
+      {/* Wer gerade dran ist — sonst nichts. */}
       <div className="flex flex-wrap items-center gap-1.5 mb-4">
         {list.map((n) => (
-          <button
-            key={n.id}
-            onClick={() => load(n.id)}
-            className={chipCls(current.id === n.id)}
-          >
+          <button key={n.id} onClick={() => load(n.id)} className={chipCls(current.id === n.id)}>
             {n.name || "Ohne Namen"}
           </button>
         ))}
+        <button
+          onClick={create}
+          disabled={busy}
+          title="Weitere Figur anlegen"
+          className={`${chipCls(false)} inline-flex items-center gap-1`}
+        >
+          <Plus className="w-3.5 h-3.5" /> Figur
+        </button>
       </div>
 
-      <div className="glass rounded-2xl border-2 border-border p-5 mb-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label className={labelCls}>Ihr Name</label>
-            <input
-              value={identity.name}
-              onChange={(e) => setIdentity({ ...identity, name: e.target.value })}
-              placeholder="z. B. Mira"
-              className={inputCls}
+      <NarratorTopics value={tab} onChange={setTab} />
+
+      <div key={current.id} className="glass rounded-2xl border-2 border-border p-5">
+        {tab === "erstellen" && (
+          <div className="space-y-6">
+            <NarratorIdentityCard
+              identity={identity}
+              setIdentity={setIdentity}
+              onSave={saveIdentity}
+              busy={busy}
+              note={note}
+              onRemove={remove}
             />
+            <div className="pt-5 border-t-2 border-border">
+              <NarratorImageBlock narrator={current} onSaved={onSaved} />
+            </div>
           </div>
+        )}
+
+        {tab === "finden" && <NarratorGalleryTab narrator={current} onSaved={onSaved} />}
+
+        {tab === "importieren" && <NarratorImportPanel />}
+
+        {tab === "erweitern" && (
           <div>
-            <label className={labelCls}>Rolle</label>
-            <select value={identity.kind} onChange={(e) => setIdentity({ ...identity, kind: e.target.value })} className={inputCls}>
-              {NARRATOR_KINDS.map((k) => (
-                <option key={k.id} value={k.id}>
-                  {k.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className={labelCls}>Sie oder er</label>
-            <div className="flex flex-wrap gap-1.5">
-              {NARRATOR_GENDERS.map((g) => (
-                <button key={g.id} onClick={() => setIdentity({ ...identity, gender: g.id })} className={chipCls(identity.gender === g.id)}>
-                  {g.label}
+            <div className="flex flex-wrap gap-1.5 mb-4">
+              {SUB_TABS.map((s) => (
+                <button key={s.id} onClick={() => setSub(s.id)} className={chipCls(sub === s.id)}>
+                  {s.label}
                 </button>
               ))}
             </div>
+            {sub === "video" && <NarratorVideoBlock narrator={current} onSaved={onSaved} />}
+            {sub === "stimme" && <NarratorVoiceBlock narrator={current} onSaved={onSaved} />}
+            {sub === "text" && <NarratorTextBlock narrator={current} onSaved={onSaved} />}
+            {sub === "regie" && <NarratorRegieBlock narrator={current} onSaved={onSaved} />}
+            {sub === "story" && <ConciergePanel />}
           </div>
-        </div>
+        )}
 
-        <div className="mt-3">
-          <label className={labelCls}>
-            Ihre Persönlichkeit{" "}
-            <span className="font-semibold normal-case tracking-normal opacity-70">wie sie ist — tippen oder sprechen</span>
-          </label>
-          <VoiceTextArea
-            value={identity.personality}
-            onChange={(personality) => setIdentity({ ...identity, personality })}
-            rows={3}
-            placeholder="Wie redet sie? Was mag sie, was nicht? Was macht sie mit dir, wenn du nicht aufpasst?"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 mt-4">
-          <button onClick={saveIdentity} disabled={busy || !identity.name.trim()} className={btnAccentCls}>
-            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Speichern
-          </button>
-          <button
-            onClick={() => setIdentity({ ...identity, active: !identity.active })}
-            className={cn(btnCls, identity.active ? "text-primary" : "text-muted-foreground")}
-          >
-            {identity.active ? "Sie ist im Einsatz" : "Sie ist abgeschaltet"}
-          </button>
-          <button onClick={remove} className="ml-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-destructive/15 text-destructive text-[13px] font-bold">
-            <Trash2 className="w-4 h-4" /> Entfernen
-          </button>
-          {note && <span className="text-[12px] font-semibold text-muted-foreground">{note}</span>}
-        </div>
-      </div>
-
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        {TABS.map((t) => (
-          <button key={t.id} onClick={() => setTab(t.id)} className={chipCls(tab === t.id)}>
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      <div key={current.id} className="glass rounded-2xl border-2 border-border p-5">
-        {tab === "bild" && <NarratorImageBlock narrator={current} onSaved={onSaved} />}
-        {tab === "galerie" && <NarratorGalleryTab narrator={current} onSaved={onSaved} />}
-        {tab === "video" && <NarratorVideoBlock narrator={current} onSaved={onSaved} />}
-        {tab === "stimme" && <NarratorVoiceBlock narrator={current} onSaved={onSaved} />}
-        {tab === "text" && <NarratorTextBlock narrator={current} onSaved={onSaved} />}
-        {tab === "regie" && <NarratorRegieBlock narrator={current} onSaved={onSaved} />}
-        {tab === "story" && <ConciergePanel />}
+        {tab === "exportieren" && <NarratorExportPanel />}
       </div>
     </div>
   );
