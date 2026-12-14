@@ -44,6 +44,7 @@ import Leitstand from '@/pages/Leitstand';
 import Therapy from '@/pages/Therapy';
 import TherapyArchiv from '@/pages/TherapyArchiv';
 import Beitritt from '@/pages/Beitritt';
+import ShareLanding from '@/pages/ShareLanding';
 import SitzungsVorlagen from '@/pages/SitzungsVorlagen';
 import PayLinks from '@/pages/PayLinks';
 import Pay from '@/pages/Pay';
@@ -156,6 +157,7 @@ const AuthenticatedApp = () => {
       <Routes>
       {/* Add your page Route elements here */}
       <Route path="/beitreten" element={<Beitritt />} />
+      <Route path="/s/:slug" element={<ShareLanding />} />
       <Route path="/experience/:id" element={<ExperiencePlayer />} />
       <Route path="/ai-call/:id" element={<AiVideoCall />} />
       <Route path="/call" element={<StartCall />} />

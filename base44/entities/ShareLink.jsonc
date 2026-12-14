@@ -1,0 +1,71 @@
+{
+  "name": "ShareLink",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Kurzname in der Adresse, z. B. 'vanessa' ergibt /s/vanessa."
+    },
+    "title": {
+      "type": "string",
+      "description": "Der Name, den du und Vanessa im Studio sehen \u2014 z. B. 'Einladung Vanessa'."
+    },
+    "intro": {
+      "type": "string",
+      "description": "Eine Zeile Begr\u00fc\u00dfung, die oben auf der Ankunftsseite steht."
+    },
+    "targetPath": {
+      "type": "string",
+      "default": "/",
+      "description": "Wohin der Link f\u00fchrt, wenn die Ankunft durch ist \u2014 z. B. /videos."
+    },
+    "steps": {
+      "type": "array",
+      "description": "Die langsame Ankunft: jeder Schritt ein kleiner Moment, ein Klick weiter.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "note": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "slug",
+    "title"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

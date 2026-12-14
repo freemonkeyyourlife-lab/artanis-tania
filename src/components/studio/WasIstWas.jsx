@@ -17,7 +17,7 @@ const TERMS = [
     where: "Figur-Studio",
   },
   {
-    area: "violet",
+    area: "violett",
     title: "Charakter",
     lead: "Eine Rolle zum Spielen",
     text: "Aussehen, Stimme und Bilder — eine Rolle, mit der du chattest oder in einer Story spielst.",
@@ -25,7 +25,7 @@ const TERMS = [
     where: "Charakter-Werkstatt",
   },
   {
-    area: "green",
+    area: "gruen",
     title: "Story",
     lead: "Ein geführter Ablauf",
     text: "Etappen, die aufeinander folgen. Du legst fest, was passiert und was freigeschaltet wird.",
@@ -33,7 +33,7 @@ const TERMS = [
     where: "Story-Dashboard",
   },
   {
-    area: "blue",
+    area: "blau",
     title: "Vorlage",
     lead: "Ein gespeichertes Setup",
     text: "Bild, Sitzung, Medien oder Chat — einmal eingestellt, immer wieder ladbar.",
@@ -49,7 +49,7 @@ const TERMS = [
     where: "Baukasten",
   },
   {
-    area: "yellow",
+    area: "gelb",
     title: "Sitzung & Chat",
     lead: "Der direkte Austausch",
     text: "Eine geführte Sitzung oder ein direkter Chat. Sitzungen teilst du per Geheimcode, Chats laufen direkt.",
