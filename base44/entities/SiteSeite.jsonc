@@ -1,0 +1,79 @@
+{
+  "name": "SiteSeite",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Der Kurzname in der Adresse \u2014 z. B. 'start' ergibt /seite/start."
+    },
+    "titel": {
+      "type": "string",
+      "description": "Der gro\u00dfe Name oben auf der Seite."
+    },
+    "untertitel": {
+      "type": "string",
+      "description": "Eine Zeile darunter."
+    },
+    "blocks": {
+      "type": "array",
+      "default": [],
+      "description": "Die Bausteine von oben nach unten: gro\u00dfes Bild, zwei Bilder, Text, Zitat, Stimme.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "url2": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string"
+          },
+          "align": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "veroeffentlicht": {
+      "type": "boolean",
+      "default": false
+    },
+    "order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "slug",
+    "titel"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

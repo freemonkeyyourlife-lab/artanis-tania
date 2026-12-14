@@ -1,6 +1,7 @@
 import {
   Images,
   Layers,
+  LayoutTemplate,
   Users,
   Mic,
   MessageSquare,
@@ -29,6 +30,13 @@ export const KASTEN = [
     path: "/seitenbau",
     what: "Eine Blanko-Seite, Seite für Seite.",
     how: ["Baustein links hinzufügen.", "Im Blatt ziehen, drehen, Größe ändern.", "Rechts Ebene und Stimme, dann speichern."],
+  },
+  {
+    title: "Meine Seite",
+    icon: LayoutTemplate,
+    path: "/seite",
+    what: "Deine Seite aus fertigen Bausteinen.",
+    how: ["Baustein hinzufügen.", "Bild oder Text eintragen.", "Nach oben/unten schieben, speichern."],
   },
   {
     title: "Charaktere",
