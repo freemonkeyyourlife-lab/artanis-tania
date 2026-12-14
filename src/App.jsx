@@ -18,6 +18,7 @@ import AgeGate from '@/components/AgeGate';
 import Explore from '@/pages/Explore';
 import Videos from '@/pages/Videos';
 import Photos from '@/pages/Photos';
+import MeineGalerie from '@/pages/MeineGalerie';
 import Stories from '@/pages/Stories';
 import Topics from '@/pages/Topics';
 import Library from '@/pages/Library';
@@ -175,6 +176,7 @@ const AuthenticatedApp = () => {
         <Route path="/explore" element={<Explore />} />
         <Route path="/videos" element={<Videos />} />
         <Route path="/photos" element={<Photos />} />
+        <Route path="/galerie" element={<MeineGalerie />} />
         <Route path="/stories" element={<Stories />} />
         <Route path="/topics" element={<Topics />} />
         <Route path="/library" element={<Library />} />

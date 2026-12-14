@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Loader2, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Loader2, Plus, ArrowRight } from "lucide-react";
 import { chipCls, btnAccentCls } from "@/lib/narratorUi";
 import NarratorTopics from "@/components/narrator/NarratorTopics";
 import NarratorIdentityCard from "@/components/narrator/NarratorIdentityCard";
@@ -154,7 +155,19 @@ export default function NarratorWorkbench() {
           </div>
         )}
 
-        {tab === "finden" && <NarratorGalleryTab narrator={current} onSaved={onSaved} />}
+        {tab === "finden" && (
+          <div className="space-y-5">
+            <NarratorGalleryTab narrator={current} onSaved={onSaved} />
+            <div className="pt-5 border-t-2 border-border">
+              <Link
+                to="/galerie"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-btn text-[13px] font-bold text-foreground"
+              >
+                Alle meine Bilder in der großen Galerie <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        )}
 
         {tab === "importieren" && <NarratorImportPanel />}
 

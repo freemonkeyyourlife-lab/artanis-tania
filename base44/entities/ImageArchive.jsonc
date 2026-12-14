@@ -16,7 +16,30 @@
         "CHARAKTER",
         "BAUSATZ"
       ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "blue",
+        "purple"
+      ],
       "default": "ALLGEMEIN"
+    },
+    "mediaType": {
+      "type": "string",
+      "enum": [
+        "IMAGE",
+        "VIDEO"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "IMAGE",
+      "description": "Bild oder Video."
+    },
+    "order": {
+      "type": "number",
+      "description": "Platz in der Galerie. Kleiner hei\u00dft weiter oben."
     },
     "note": {
       "type": "string"

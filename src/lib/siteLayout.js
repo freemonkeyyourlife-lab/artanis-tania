@@ -10,6 +10,7 @@ export const DEFAULT_MENU = [
   { id: "explore", label: "Entdecken", path: "/explore", hidden: false },
   { id: "videos", label: "Videos", path: "/videos", hidden: false },
   { id: "photos", label: "Fotos", path: "/photos", hidden: false },
+  { id: "galerie", label: "Meine Galerie", path: "/galerie", hidden: false },
   { id: "stories", label: "Storys", path: "/stories", hidden: false },
   { id: "topics", label: "Themen", path: "/topics", hidden: false },
   { id: "live", label: "Live", path: "/live", hidden: false },
