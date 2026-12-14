@@ -160,6 +160,13 @@ export default function MeineGalerie() {
         </span>
       </div>
 
+      {/* Immer lesbar, nichts erscheint erst beim Darüberfahren. */}
+      <div className="flex flex-wrap gap-1.5 mb-3 text-[11px] font-bold text-muted-foreground">
+        <span className="px-2.5 py-1 rounded-full bg-elevated border-2 border-border">Klick = groß ansehen</span>
+        <span className="px-2.5 py-1 rounded-full bg-elevated border-2 border-border">Griff = sortieren</span>
+        <span className="px-2.5 py-1 rounded-full bg-elevated border-2 border-border">Mülleimer = endgültig löschen</span>
+      </div>
+
       {items.length === 0 && !loading ? (
         <div className="glass rounded-2xl border-2 border-border p-10 text-center">
           <p className="text-[15px] font-bold text-foreground">Hier ist noch nichts.</p>

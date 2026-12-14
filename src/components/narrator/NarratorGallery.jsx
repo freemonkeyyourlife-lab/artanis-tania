@@ -89,7 +89,7 @@ export default function NarratorGallery({
                         </span>
 
                         {/* Platz in der Sammlung — damit die Reihenfolge sichtbar ist. */}
-                        <span className="absolute bottom-1.5 left-1.5 min-w-6 h-6 px-1.5 rounded-full bg-black/60 text-white text-[11px] font-bold flex items-center justify-center">
+                        <span className="absolute bottom-11 left-1.5 min-w-6 h-6 px-1.5 rounded-full bg-black/60 text-white text-[11px] font-bold flex items-center justify-center">
                           {i + 1}
                         </span>
 
@@ -103,7 +103,7 @@ export default function NarratorGallery({
                         </button>
 
                         {/* Gesicht wählen + austauschen. */}
-                        <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 p-2 bg-gradient-to-t from-black/85 to-transparent opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                        <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 p-2 bg-gradient-to-t from-black/85 to-transparent">
                           <button
                             onClick={(e) => { e.stopPropagation(); onFace?.(url); }}
                             title="Als ihr Gesicht"
