@@ -25,6 +25,7 @@ import MoodQuickMenu from "@/components/chat/MoodQuickMenu";
 import { moodFor, setMoodFor, moodPrompt, moodVoice } from "@/lib/moodStyle";
 import { grundFor, setGrundFor, grundsettingPrompt } from "@/lib/grundsetting";
 import GrundsettingBar from "@/components/chat/GrundsettingBar";
+import ChatStartMenu from "@/components/chat/ChatStartMenu";
 import ChatCharacterSidebar from "@/components/chat/ChatCharacterSidebar";
 import { takePendingMood, setSceneNote, sceneNotePrompt, setVoiceOverride, voiceOverrideFor } from "@/lib/moodMode";
 import { speechPrompt, styleFor, setStyleFor, SPEECH_STYLES } from "@/lib/speechStyle";
@@ -181,6 +182,19 @@ export default function Messages() {
     } catch (e) {
       toast({ variant: "destructive", title: "Speichern fehlgeschlagen", description: e?.message });
     }
+  };
+  // Eine gespeicherte Chat-Vorlage übernimmt Grundsetting, Stimmung und Rolle
+  // in einem Zug — der Chat startet direkt mit dieser Verteilung.
+  const applyChatTemplate = ({ name, grund: g, moods: m, role: r }) => {
+    if (Array.isArray(g)) { setGrund(g); setGrundFor(activeChat, g); }
+    if (Array.isArray(m)) { setMoods(m); setMoodFor(activeChat, m); }
+    if (r) {
+      const merged = { ...r, muted: r.muted || role.muted || [] };
+      setRole(merged);
+      setRoleFor(activeChat, merged);
+      setRoleReady(true);
+    }
+    toast({ title: "Vorlage übernommen", description: name || undefined });
   };
   const toggleMemory = () => setMemoryOn((v) => {
     const n = !v;
@@ -1721,6 +1735,11 @@ export default function Messages() {
 
               {viewMode === "ai" && !roleReady ? (
                 <div className="flex-1 overflow-y-auto">
+                  <ChatStartMenu
+                    grund={grund}
+                    onGrund={(n) => { setGrund(n); setGrundFor(activeChat, n); }}
+                    onApply={applyChatTemplate}
+                  />
                   <RolePicker
                     creators={creators.filter((c) => c.active !== false)}
                     mainId={activeChat}
