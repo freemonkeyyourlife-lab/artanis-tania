@@ -72,6 +72,7 @@ import UserPreview from '@/pages/UserPreview';
 import Legal from '@/pages/Legal';
 import NarratorStudio from '@/pages/NarratorStudio';
 import Struktur from '@/pages/Struktur';
+import Arbeitspapier from '@/pages/Arbeitspapier';
 import Spickzettel from '@/pages/Spickzettel';
 import IdeenOrdner from '@/pages/IdeenOrdner';
 import BananaStudio from '@/pages/BananaStudio';
@@ -216,6 +217,7 @@ const AuthenticatedApp = () => {
         <Route path="/verkauf" element={<SalesDashboard />} />
         <Route path="/vorschau" element={<UserPreview />} />
         <Route path="/struktur" element={<Struktur />} />
+        <Route path="/arbeitspapier" element={<Arbeitspapier />} />
         <Route path="/recht" element={<Legal />} />
         <Route path="/recht/:section" element={<Legal />} />
       </Route>
