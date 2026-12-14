@@ -83,7 +83,10 @@ export default function Struktur() {
             <AlertTriangle className="w-3 h-3" /> {dupPaths.size} doppelte Ziele
           </span>
         )}
-        <Link to="/owner" className="ml-auto glass-btn glass-btn-accent inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-semibold">
+        <Link to="/arbeitspapier" className="glass-btn inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-semibold text-foreground">
+          <StickyNote className="w-3.5 h-3.5" /> Arbeitspapier
+        </Link>
+        <Link to="/owner" className="glass-btn glass-btn-accent inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-semibold">
           <Pencil className="w-3.5 h-3.5" /> Hier sortieren / löschen
         </Link>
       </div>
