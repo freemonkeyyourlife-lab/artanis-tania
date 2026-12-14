@@ -10,6 +10,7 @@ import NarratorPanel from "@/components/nav/NarratorPanel";
 import SidebarExpandMenu from "@/components/nav/SidebarExpandMenu";
 import StudioSchublade from "@/components/studio/StudioSchublade";
 import BrandWordmark from "@/components/BrandWordmark";
+import { AREA_THEMES, AREA_ORDER } from "@/lib/areas";
 
 // Die ganze Leiste links, in dieser Reihenfolge:
 // ganz oben „Artanis × Tania", darunter Einladen, dann alle Punkte in ihren
@@ -80,12 +81,14 @@ export default function SideNav({ groups = [], isOwner = false, collapsed = fals
               Hat ein Block mehrere Untergruppen, bekommen diese eigene
               Zwischenüberschriften, statt alles in eine flache Liste zu kippen. */}
           <div className="shrink-0 max-h-[42vh] overflow-y-auto scrollbar-hide px-3 py-4 space-y-5">
-            {groups.map((group) => {
+            {groups.map((group, gi) => {
               const subs = group.groups || [];
               const showSubs = subs.length > 1;
+              const theme = AREA_THEMES[AREA_ORDER[gi % AREA_ORDER.length]];
               return (
                 <div key={group.label}>
-                  <p className="mb-1.5 px-2 text-[12px] font-bold uppercase tracking-wider text-primary">
+                  <p className={cn("mb-1.5 px-2 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider", theme.text)}>
+                    <span className={cn("w-2 h-2 rounded-full", theme.dot)} />
                     {group.label}
                   </p>
                   {showSubs ? (

@@ -69,8 +69,9 @@ export default function PrivateBuild() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-20 border-b border-border bg-card/80 backdrop-blur relative">
+      <header className="sticky top-0 z-20 border-b border-amber-700/40 border-t-4 border-t-amber-600/70 bg-card/80 backdrop-blur relative">
         <div className="mx-auto max-w-6xl px-4 h-14 flex items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-700/40 bg-amber-700/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">Godmode</span>
           <span className="font-display text-lg text-foreground">Privat</span>
           <span className="text-xs text-muted-foreground hidden sm:inline">
             Trainings-, Modell- und Charakter-Bereich — abgetrennt vom öffentlichen Verkehr

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Check, Loader2, Plus, Trash2 } from "lucide-react";
+import { Check, Loader2, Plus, Trash2, Upload, Wand2, Play, ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NARRATOR_GENDERS, NARRATOR_KINDS } from "@/lib/narratorStyle";
 import { inputCls, labelCls, chipCls, btnCls, btnAccentCls } from "@/lib/narratorUi";
@@ -12,6 +12,7 @@ import NarratorTextBlock from "@/components/narrator/NarratorTextBlock";
 import NarratorRegieBlock from "@/components/narrator/NarratorRegieBlock";
 import ConciergePanel from "@/components/studio/ConciergePanel";
 import VoiceTextArea from "@/components/voice/SpeakField";
+import AreaBar from "@/components/studio/AreaBar";
 
 // Die vier Blöcke, in denen sie fertig wird — plus der Story-Modus, in dem
 // zwei von ihnen abwechselnd durch die Geschichten führen.
@@ -119,6 +120,19 @@ export default function NarratorWorkbench() {
 
   return (
     <div>
+      <AreaBar
+        area="gold"
+        title="Figuren"
+        subtitle="Oben entscheidest du, was du mit ihr machst — erstellen, importieren, erweitern oder direkt benutzen."
+        onNew={create}
+        newLabel="Erstellen"
+        actions={[
+          { label: "Importieren", to: "/botimport", icon: Upload },
+          { label: "Erweitern", to: "/charakter", icon: Wand2 },
+          { label: "Benutzen", to: "/chatmodul", icon: Play },
+          { label: "Zurück", to: "/studio", icon: ArrowLeft },
+        ]}
+      />
       <div className="flex flex-wrap items-center gap-1.5 mb-4">
         {list.map((n) => (
           <button
@@ -129,9 +143,6 @@ export default function NarratorWorkbench() {
             {n.name || "Ohne Namen"}
           </button>
         ))}
-        <button onClick={create} disabled={busy} className={btnCls}>
-          <Plus className="w-3.5 h-3.5" /> Neue Figur
-        </button>
       </div>
 
       <div className="glass rounded-2xl border-2 border-border p-5 mb-4">
