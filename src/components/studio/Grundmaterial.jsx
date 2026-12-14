@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { Archive, Trash2, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import UniversalIngest from "@/components/studio/UniversalIngest";
+import ChatPaste from "@/components/studio/ChatPaste";
 
 const TAGS = ["Joy", "eigenes Material", "Vanessa", "Referenzen"];
 
@@ -69,6 +70,8 @@ export default function Grundmaterial() {
       </div>
 
       <UniversalIngest tag={tag.trim()} onIngested={load} />
+
+      <ChatPaste tag={tag.trim()} onSaved={load} />
 
       {/* Was schon drin ist */}
       <div className="glass rounded-2xl border-2 border-border p-5">

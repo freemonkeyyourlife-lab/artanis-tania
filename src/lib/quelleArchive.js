@@ -55,6 +55,17 @@ export async function storeLink(url, { name = "", note = "", tags = [] } = {}) {
   });
 }
 
+// Text ohne Datei ablegen — z. B. einen Chat, den man von Hand kopiert hat.
+export async function storeText({ name, text, tags = [] }) {
+  return base44.entities.Quelle.create({
+    name: name || "Chat",
+    kind: "TEXT",
+    text,
+    tags,
+    source: "UPLOAD",
+  });
+}
+
 // Gesamtes Archiv (neueste zuerst).
 export async function loadArchiveQuellen(limit = 200) {
   const { items } = await base44.entities.Quelle.filter({}, {
