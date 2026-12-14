@@ -1,15 +1,12 @@
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { Image } from "@/components/ui/image";
 import { Star, Trash2, Pencil, GripVertical } from "lucide-react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { cn } from "@/lib/utils";
 import { labelCls } from "@/lib/narratorUi";
 
-// Ihre Sammlung — jedes Bild lässt sich ziehen, austauschen, zum Gesicht
-// machen oder entfernen. Nichts ist mehr festgenagelt: die Reihenfolge ist
-// frei per Drag-and-drop, das erste (Platzhalter-)Bild geht genauso weg wie
-// jedes andere, und ein Klick auf das Stift-Symbol tauscht es gegen ein
-// eigenes Bild aus.
+// Ihre Sammlung — jedes Bild lässt sich am Griff ziehen, zum Gesicht machen,
+// gegen ein eigenes austauschen oder mit einem Klick endgültig entfernen.
 export default function NarratorGallery({
   gallery,
   face,
@@ -19,7 +16,6 @@ export default function NarratorGallery({
   onClearFace,
   onReplace,
 }) {
-  const [confirm, setConfirm] = useState(null);
   const fileRef = useRef(null);
   const replaceUrl = useRef(null);
 
@@ -47,12 +43,14 @@ export default function NarratorGallery({
 
   return (
     <div className="mt-5">
-      <label className={labelCls}>
-        Ihre Sammlung · {gallery.length}
-        <span className="font-semibold normal-case tracking-normal opacity-70">
-          {" "}ziehen · austauschen · wählen · entfernen
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <label className={labelCls}>
+          Ihre Sammlung · {gallery.length}
+        </label>
+        <span className="text-[11px] font-semibold text-muted-foreground">
+          ziehen = sortieren · Mülleimer = sofort und endgültig löschen
         </span>
-      </label>
+      </div>
 
       <DragDropContext onDragEnd={onDragEnd}>
         <Droppable droppableId="narrator-gallery" direction="horizontal">
@@ -60,7 +58,7 @@ export default function NarratorGallery({
             <div
               ref={dropProvided.innerRef}
               {...dropProvided.droppableProps}
-              className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2"
+              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5"
             >
               {gallery.map((url, i) => {
                 const isFace = face === url;
@@ -71,55 +69,58 @@ export default function NarratorGallery({
                         ref={dragProvided.innerRef}
                         {...dragProvided.draggableProps}
                         {...dragProvided.dragHandleProps}
+                        title="Ziehen zum Sortieren"
                         className={cn(
-                          "relative group rounded-xl overflow-hidden border-2 aspect-[3/4] bg-elevated touch-none",
+                          "relative group rounded-xl overflow-hidden border-2 aspect-[3/4] bg-elevated touch-none cursor-grab active:cursor-grabbing",
                           dragSnapshot.isDragging ? "border-primary shadow-2xl z-10" : "border-border"
                         )}
                       >
                         <Image src={url} fittingType="fill" className="w-full h-full pointer-events-none" />
+
                         {isFace && (
                           <span className="absolute top-0 left-0 right-0 text-center text-[10px] font-bold bg-primary text-primary-foreground py-0.5">
                             Gesicht
                           </span>
                         )}
 
-                        {/* Der Griffige-Griff — immer leicht sichtbar, damit man
-                            weiß: hier zieht man. */}
-                        <span className="absolute top-1 left-1 w-6 h-6 rounded-md bg-black/55 text-white flex items-center justify-center opacity-60 group-hover:opacity-100 transition-opacity">
+                        {/* Griff oben links — immer sichtbar, damit klar ist: hier zieht man. */}
+                        <span className="absolute top-1.5 left-1.5 w-6 h-6 rounded-md bg-black/60 text-white flex items-center justify-center">
                           <GripVertical className="w-3.5 h-3.5" />
                         </span>
 
-                        {/* Löschen ist immer sichtbar — die alten Platzhalter
-                            gehen endlich weg, ohne suchen zu müssen. */}
+                        {/* Platz in der Sammlung — damit die Reihenfolge sichtbar ist. */}
+                        <span className="absolute bottom-1.5 left-1.5 min-w-6 h-6 px-1.5 rounded-full bg-black/60 text-white text-[11px] font-bold flex items-center justify-center">
+                          {i + 1}
+                        </span>
+
+                        {/* Ein Klick — und es ist weg. Kein Nachfragen mehr. */}
                         <button
-                          onClick={(e) => { e.stopPropagation(); setConfirm(url); }}
-                          title="Entfernen"
-                          className="absolute top-1 right-1 w-6 h-6 rounded-full bg-destructive text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform"
+                          onClick={(e) => { e.stopPropagation(); onRemove?.(url); }}
+                          title="Endgültig löschen"
+                          className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-destructive text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
 
-                        {/* Gesicht wählen + austauschen — kommen beim Hovern. */}
-                        <div className="absolute inset-0 flex flex-col justify-end gap-1 p-1 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
-                          <div className="flex items-center justify-center gap-1">
-                            <button
-                              onClick={(e) => { e.stopPropagation(); onFace?.(url); }}
-                              title="Als ihr Gesicht"
-                              className={cn(
-                                "w-7 h-7 rounded-full flex items-center justify-center",
-                                isFace ? "bg-primary text-primary-foreground" : "bg-white/90 text-black"
-                              )}
-                            >
-                              <Star className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              onClick={(e) => { e.stopPropagation(); pickReplace(url); }}
-                              title="Austauschen / bearbeiten"
-                              className="w-7 h-7 rounded-full bg-white/90 text-black flex items-center justify-center"
-                            >
-                              <Pencil className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
+                        {/* Gesicht wählen + austauschen. */}
+                        <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 p-2 bg-gradient-to-t from-black/85 to-transparent opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                          <button
+                            onClick={(e) => { e.stopPropagation(); onFace?.(url); }}
+                            title="Als ihr Gesicht"
+                            className={cn(
+                              "w-8 h-8 rounded-full flex items-center justify-center",
+                              isFace ? "bg-primary text-primary-foreground" : "bg-white/90 text-black"
+                            )}
+                          >
+                            <Star className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={(e) => { e.stopPropagation(); pickReplace(url); }}
+                            title="Gegen ein eigenes Bild austauschen"
+                            className="w-8 h-8 rounded-full bg-white/90 text-black flex items-center justify-center"
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </button>
                         </div>
                       </div>
                     )}
@@ -132,16 +133,12 @@ export default function NarratorGallery({
         </Droppable>
       </DragDropContext>
 
-      <p className="text-[12px] font-semibold text-muted-foreground mt-2">
-        Bild am Griff ziehen, um die Reihenfolge zu ändern. Stift = eigenes Bild dafür einsetzen, Stern = als Gesicht festlegen, Mülleimer = entfernen.
-      </p>
-
       {face && onClearFace && (
         <button
           onClick={onClearFace}
           className="mt-2 text-[12px] font-bold text-muted-foreground hover:text-destructive transition-colors"
         >
-          Gesichtsbild entfernen (Platzhalter weg)
+          Gesichtsbild entfernen
         </button>
       )}
 
@@ -152,28 +149,6 @@ export default function NarratorGallery({
         onChange={onFile}
         className="hidden"
       />
-
-      {confirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setConfirm(null)}>
-          <div className="glass rounded-2xl border-2 border-border p-5 max-w-xs w-full" onClick={(e) => e.stopPropagation()}>
-            <p className="text-[14px] font-bold text-foreground mb-1">Bild entfernen?</p>
-            <p className="text-[12px] font-semibold text-muted-foreground mb-4">
-              Es verschwindet aus der Sammlung. Das lässt sich nicht rückgängig machen.
-            </p>
-            <div className="flex items-center justify-end gap-2">
-              <button onClick={() => setConfirm(null)} className="px-3 py-2 rounded-full bg-elevated text-[12px] font-bold">
-                Abbrechen
-              </button>
-              <button
-                onClick={() => { onRemove?.(confirm); setConfirm(null); }}
-                className="px-3 py-2 rounded-full bg-destructive text-white text-[12px] font-bold"
-              >
-                Entfernen
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

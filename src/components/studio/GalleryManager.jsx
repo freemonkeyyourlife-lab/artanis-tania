@@ -42,8 +42,8 @@ export default function GalleryManager({ creators = [] }) {
   };
 
   // Endgültig löschen: Archiv-Eintrag oder das Bild aus seiner Chat-Nachricht.
+  // Ein Klick genügt — kein Nachfragen.
   const removeItem = async (img) => {
-    if (!window.confirm("Dieses Bild endgültig löschen? Das lässt sich nicht rückgängig machen.")) return;
     if (img.quelle) {
       await base44.entities.Quelle.delete(img.id);
     } else if (img.messageId) {
