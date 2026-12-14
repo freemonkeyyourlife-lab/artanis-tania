@@ -8,7 +8,7 @@ import useVoiceRecorder from "@/hooks/useVoiceRecorder";
 export default function BlockEditor({ block, onPatch, onMove, onDelete }) {
   const [pick, setPick] = useState(null);
   const { recording, busy, toggle } = useVoiceRecorder((fileUri) => onPatch({ voice: fileUri }));
-  const needsText = ["TEXT", "ZITAT", "BILD", "STIMME"].includes(block.kind);
+  const needsText = ["TEXT", "ZITAT", "BILD", "STIMME", "KNOPF"].includes(block.kind);
 
   return (
     <div className="rounded-2xl border-2 border-border bg-card p-3">
@@ -48,12 +48,27 @@ export default function BlockEditor({ block, onPatch, onMove, onDelete }) {
         </div>
       )}
 
+      {block.kind === "KNOPF" && (
+        <input
+          value={block.url || ""}
+          onChange={(e) => onPatch({ url: e.target.value })}
+          placeholder="Ziel, z. B. /videos"
+          className="mt-2 w-full rounded-xl border-2 border-border bg-background px-2 py-1.5 text-[12px] font-bold text-foreground"
+        />
+      )}
+
       {needsText && (
         <textarea
           value={block.text || ""}
           onChange={(e) => onPatch({ text: e.target.value })}
-          rows={block.kind === "BILD" || block.kind === "STIMME" ? 1 : 4}
-          placeholder={block.kind === "BILD" ? "Bildunterschrift (optional)" : "Dein Text"}
+          rows={["BILD", "STIMME", "KNOPF"].includes(block.kind) ? 1 : 4}
+          placeholder={
+            block.kind === "BILD"
+              ? "Bildunterschrift (optional)"
+              : block.kind === "KNOPF"
+                ? "Was auf dem Knopf steht"
+                : "Dein Text"
+          }
           className="mt-2 w-full rounded-xl border-2 border-border bg-background p-2 text-[13px] font-semibold text-foreground"
         />
       )}

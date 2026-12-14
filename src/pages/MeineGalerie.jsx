@@ -130,10 +130,10 @@ export default function MeineGalerie() {
             {total} Stück
           </span>
           <Link
-            to="/seitenbau"
+            to="/seite"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-btn glass-btn-accent text-[14px] font-bold"
           >
-            <Layers className="w-4 h-4" /> Blanko-Seite
+            <Layers className="w-4 h-4" /> Meine Seite
           </Link>
           <Link
             to="/uebersicht"

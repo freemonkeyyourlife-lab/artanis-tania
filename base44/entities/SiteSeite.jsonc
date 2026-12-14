@@ -17,7 +17,7 @@
     "blocks": {
       "type": "array",
       "default": [],
-      "description": "Die Bausteine von oben nach unten: gro\u00dfes Bild, zwei Bilder, Text, Zitat, Stimme.",
+      "description": "Ebene 1 \u2014 die Anordnung von oben nach unten: gro\u00dfes Bild, zwei Bilder, Text, Zitat, Knopf, Stimme.",
       "items": {
         "type": "object",
         "properties": {
@@ -44,6 +44,14 @@
           }
         }
       }
+    },
+    "funktion": {
+      "type": "string",
+      "description": "Ebene 2 \u2014 wohin die Seite f\u00fchrt oder was sie ausl\u00f6st, z. B. /videos oder /therapy."
+    },
+    "voice": {
+      "type": "string",
+      "description": "Die eingesprochene Stimme zur ganzen Seite \u2014 ein bis zwei Minuten, oben abspielbar."
     },
     "veroeffentlicht": {
       "type": "boolean",

@@ -1,6 +1,7 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Image } from "@/components/ui/image";
-import { Play } from "lucide-react";
+import { Play, ArrowRight } from "lucide-react";
 import { playVoice } from "@/lib/seitenBau";
 
 // So sieht ein Baustein fertig aus — im Bauer und auf der echten Seite gleich.
@@ -45,6 +46,18 @@ export default function BlockAnzeige({ block }) {
       <blockquote className="border-l-4 border-primary pl-4 font-display text-xl text-foreground">
         {block.text || "Hier steht dein Satz."}
       </blockquote>
+    );
+
+  if (block.kind === "KNOPF")
+    return block.url ? (
+      <Link
+        to={block.url}
+        className="inline-flex items-center gap-2 rounded-full glass-btn glass-btn-accent px-5 py-2.5 text-[14px] font-bold"
+      >
+        {block.text || "Weiter"} <ArrowRight className="h-4 w-4" />
+      </Link>
+    ) : (
+      <Leer text="Hier kommt dein Knopf hin — Beschriftung und Ziel." />
     );
 
   if (block.kind === "STIMME")

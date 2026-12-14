@@ -1,6 +1,5 @@
 import {
   Images,
-  Layers,
   LayoutTemplate,
   Users,
   Mic,
@@ -18,25 +17,22 @@ import {
 // wie man es benutzt. Nur Wege, die wirklich da sind.
 export const KASTEN = [
   {
+    title: "Meine Seite",
+    icon: LayoutTemplate,
+    path: "/seite",
+    what: "Deine Seite, Seite für Seite — der einzige Zugang zum Bauen.",
+    how: [
+      "1. Anordnung: Bausteine untereinander, hoch und runter.",
+      "2. Funktion: wohin die Seite führt, Seite einsprechen.",
+      "3. Speichern läuft von allein, Drucken auf Knopfdruck.",
+    ],
+  },
+  {
     title: "Bilder ablegen",
     icon: Images,
     path: "/galerie",
     what: "Deine Bilder und Videos, alle an einem Ort.",
     how: ["Oben in die Ablage ziehen oder klicken.", "Am Griff sortieren.", "Mülleimer löscht endgültig."],
-  },
-  {
-    title: "Seiten bauen",
-    icon: Layers,
-    path: "/seitenbau",
-    what: "Eine Blanko-Seite, Seite für Seite.",
-    how: ["Baustein links hinzufügen.", "Im Blatt ziehen, drehen, Größe ändern.", "Rechts Ebene und Stimme, dann speichern."],
-  },
-  {
-    title: "Meine Seite",
-    icon: LayoutTemplate,
-    path: "/seite",
-    what: "Deine Seite aus fertigen Bausteinen.",
-    how: ["Baustein hinzufügen.", "Bild oder Text eintragen.", "Nach oben/unten schieben, speichern."],
   },
   {
     title: "Charaktere",
