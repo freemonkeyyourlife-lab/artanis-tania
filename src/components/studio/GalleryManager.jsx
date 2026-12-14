@@ -4,12 +4,16 @@ import { base44 } from "@/api/base44Client";
 import { Loader2, Images } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Image } from "@/components/ui/image";
-import GalleryGrid from "@/components/studio/GalleryGrid";
+import GalleryEditGrid from "@/components/studio/GalleryEditGrid";
 import UniversalIngest from "@/components/studio/UniversalIngest";
 import { collectImages, groupByCreator } from "@/lib/gallery";
 import { loadArchiveQuellen, signQuelleUrl } from "@/lib/quelleArchive";
 
-// Alle im Chat erzeugten Bilder eines Charakters auf einen Blick.
+// Die eigene Reihenfolge der Galerie — liegt lokal auf diesem Gerät.
+const ORDER_KEY = "studioGalleryOrder";
+
+// Alle im Chat erzeugten Bilder eines Charakters auf einen Blick — sortierbar
+// und endgültig löschbar.
 export default function GalleryManager({ creators = [] }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -18,6 +22,38 @@ export default function GalleryManager({ creators = [] }) {
 
   useEffect(() => { load(); }, []);
 
+  const applyOrder = (list) => {
+    let ids = [];
+    try { ids = JSON.parse(localStorage.getItem(ORDER_KEY) || "[]"); } catch { ids = []; }
+    if (!ids.length) return list;
+    const pos = new Map(ids.map((id, i) => [id, i]));
+    return [...list].sort((a, b) => (pos.get(a.id) ?? 1e9) - (pos.get(b.id) ?? 1e9));
+  };
+
+  const move = (fromId, toId) => {
+    const from = items.findIndex((i) => i.id === fromId);
+    const to = items.findIndex((i) => i.id === toId);
+    if (from < 0 || to < 0 || from === to) return;
+    const next = [...items];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    setItems(next);
+    localStorage.setItem(ORDER_KEY, JSON.stringify(next.map((i) => i.id)));
+  };
+
+  // Endgültig löschen: Archiv-Eintrag oder das Bild aus seiner Chat-Nachricht.
+  const removeItem = async (img) => {
+    if (!window.confirm("Dieses Bild endgültig löschen? Das lässt sich nicht rückgängig machen.")) return;
+    if (img.quelle) {
+      await base44.entities.Quelle.delete(img.id);
+    } else if (img.messageId) {
+      const msg = await base44.entities.Message.get(img.messageId);
+      const next = (msg.attachments || []).filter((a) => a.url !== img.url);
+      await base44.entities.Message.update(img.messageId, { attachments: next });
+    }
+    setItems((xs) => xs.filter((x) => x.id !== img.id));
+  };
+
   const load = async () => {
     try {
       const [convs, msgs, quellen] = await Promise.all([
@@ -25,13 +61,18 @@ export default function GalleryManager({ creators = [] }) {
         base44.entities.Message.list("-created_date", 1000),
         loadArchiveQuellen(200).catch(() => []),
       ]);
-      const chat = collectImages(convs, msgs, creators);
+      const chat = collectImages(convs, msgs, creators).map((c) => ({
+        ...c,
+        id: `${c.messageId || "chat"}|${c.url}`,
+      }));
       const archived = [];
       for (const q of quellen) {
         if (q.kind !== "BILD" && q.kind !== "GIF") continue;
         const url = await signQuelleUrl(q);
         if (!url) continue;
         archived.push({
+          id: q.id,
+          quelle: true,
           url,
           label: q.kind,
           locked: false,
@@ -41,7 +82,7 @@ export default function GalleryManager({ creators = [] }) {
           createdAt: q.created_date,
         });
       }
-      setItems([...archived, ...chat]);
+      setItems(applyOrder([...archived, ...chat]));
     } catch (e) {
       console.error(e);
     } finally {
@@ -60,7 +101,7 @@ export default function GalleryManager({ creators = [] }) {
     <div className="rounded-2xl border border-border bg-card p-5">
       <h2 className="font-display text-xl text-foreground mb-1">Galerie</h2>
       <p className="text-xs text-muted-foreground mb-5">
-        {items.length} {items.length === 1 ? "Bild" : "Bilder"} aus allen Chats — Charakter wählen, Bild anklicken zum Vergrößern.
+        {items.length} {items.length === 1 ? "Bild" : "Bilder"} aus allen Chats — am Griff ziehen zum Sortieren, Bild anklicken zum Vergrößern, Mülleimer zum endgültigen Löschen.
       </p>
 
       <div className="mb-5">
@@ -98,7 +139,7 @@ export default function GalleryManager({ creators = [] }) {
             ))}
           </div>
 
-          <GalleryGrid items={visible} onOpen={setActive} />
+          <GalleryEditGrid items={visible} onOpen={setActive} onDelete={removeItem} onMove={move} />
         </>
       )}
 

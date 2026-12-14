@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { cn } from "@/lib/utils";
-import { Mic, MicOff, Video as VideoIcon, VideoOff, ArrowLeft, Home, MessageSquare, X, Lock, Eye, Share2, Bot } from "lucide-react";
+import { Mic, MicOff, Video as VideoIcon, VideoOff, ArrowLeft, Home, MessageSquare, X, Lock, Eye, Share2, Bot, ChevronDown } from "lucide-react";
 import { useCallSession } from "@/lib/CallContext";
 import CallStage from "@/components/call/CallStage";
 import CallControls from "@/components/call/CallControls";
@@ -239,7 +239,13 @@ export default function VideoCall() {
     status === "error" ? "Fehler" : "Verbinde…";
 
   const windowsOpen = windows.open.length > 0;
-  const dockRight = windows.dock !== "left";
+
+  // Das Feld unter dem Video: auf- und zuklappen. Zuklappen heißt nur „nicht
+  // sichtbar" — nichts wird gelöscht.
+  const togglePanel = () => {
+    if (windowsOpen) windows.open.forEach((id) => closeWindow(id));
+    else openWindow("chat");
+  };
 
   return (
     <div className="fixed inset-0 bg-background flex flex-col">
@@ -312,31 +318,7 @@ export default function VideoCall() {
         </div>
       </div>
 
-      <div className="flex-1 flex min-h-0 relative overflow-hidden">
-        {!dockRight && windowsOpen && (
-          <aside className="absolute inset-x-0 bottom-0 h-[88%] z-30 rounded-t-3xl border-t border-border shadow-2xl flex flex-col lg:static lg:inset-auto lg:h-auto lg:rounded-none lg:shadow-none lg:border-t-0 lg:border-r lg:border-border lg:w-[560px] lg:max-w-[58%] lg:flex-shrink-0">
-            <CallWindows
-              messages={messages}
-              mySeat={mySeat}
-              onSend={sendChat}
-              onSendVoice={sendChatVoice}
-              token={token}
-              roomNumber={roomNumber}
-              rooms={rooms}
-              isHost={isHost}
-              onOpen={openRoom}
-              onNewRoom={newRoom}
-              invites={invites}
-              onCreateInvite={createInvite}
-              onRevokeInvite={revokeInvite}
-              stage={stage}
-              stageLines={stageLines}
-              onOpenStage={openStage}
-              onCloseStage={closeStage}
-              onSayStage={sayOnStage}
-            />
-          </aside>
-        )}
+      <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
         <CallStage
           localVideoRef={attachLocal}
           camOn={camOn}
@@ -348,8 +330,30 @@ export default function VideoCall() {
           split={windows.stageSplit}
           onSplit={setStageSplit}
         />
-        {dockRight && windowsOpen && (
-          <aside className="absolute inset-x-0 bottom-0 h-[88%] z-30 rounded-t-3xl border-t border-border shadow-2xl flex flex-col lg:static lg:inset-auto lg:h-auto lg:rounded-none lg:shadow-none lg:border-t-0 lg:border-l lg:border-border lg:w-[560px] lg:max-w-[58%] lg:flex-shrink-0">
+
+        {/* Der Chat sitzt direkt unter dem Video — ein Feld zum Aufklappen. */}
+        <div className="flex-shrink-0 border-t-2 border-border bg-card">
+          <button
+            onClick={togglePanel}
+            title="Chat unter dem Video auf- oder zuklappen"
+            className="w-full flex items-center gap-2 px-3 sm:px-4 py-2.5 text-left"
+          >
+            <MessageSquare className="w-4 h-4 text-primary" />
+            <span className="text-[13px] font-bold text-foreground">Chat</span>
+            {messages.length > 0 && (
+              <span className="min-w-5 h-5 px-1.5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center">
+                {messages.length}
+              </span>
+            )}
+            <span className="ml-auto text-[12px] font-semibold text-muted-foreground">
+              {windowsOpen ? "zuklappen" : "aufklappen"}
+            </span>
+            <ChevronDown className={cn("w-4 h-4 text-muted-foreground transition-transform", windowsOpen && "rotate-180")} />
+          </button>
+        </div>
+
+        {windowsOpen && (
+          <aside className="flex-shrink-0 h-[42%] min-h-[200px] border-t-2 border-border flex flex-col bg-card">
             <CallWindows
               messages={messages}
               mySeat={mySeat}

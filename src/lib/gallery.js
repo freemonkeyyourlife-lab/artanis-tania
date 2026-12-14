@@ -15,6 +15,7 @@ export function collectImages(conversations, messages, creators = []) {
       seen.add(a.url);
       items.push({
         url: a.url,
+        messageId: m.id,
         label: a.label || null,
         locked: !!a.locked,
         price: a.price ?? null,
