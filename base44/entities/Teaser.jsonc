@@ -1,0 +1,93 @@
+{
+  "name": "Teaser",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Wie der Teaser hei\u00dft \u2014 z. B. \u201eT\u00fcr f\u00e4llt ins Schloss\u201c."
+    },
+    "art": {
+      "type": "string",
+      "enum": [
+        "SZENE",
+        "VIDEO",
+        "BILD",
+        "TON",
+        "GESPRAECH"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "yellow",
+        "pink"
+      ],
+      "default": "SZENE",
+      "description": "Was es ist \u2014 wie die Genre-Angabe bei einem Filmteaser."
+    },
+    "dauer": {
+      "type": "number",
+      "default": 0,
+      "description": "L\u00e4nge in Sekunden."
+    },
+    "ton": {
+      "type": "string",
+      "description": "Wie es klingt \u2014 in Worten, z. B. \u201etiefes Atmen, Bass\u201c."
+    },
+    "tonUrl": {
+      "type": "string",
+      "description": "Hochgeladener Ton zum Teaser."
+    },
+    "mediaUrl": {
+      "type": "string",
+      "description": "Das Bild oder Video des Teasers."
+    },
+    "mediaType": {
+      "type": "string",
+      "enum": [
+        "IMAGE",
+        "VIDEO",
+        "AUDIO"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow"
+      ],
+      "default": "VIDEO"
+    },
+    "note": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "art"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { chipCls } from "@/lib/narratorUi";
 import GalerieDropZone from "@/components/galerie/GalerieDropZone";
 import GalerieGrid from "@/components/galerie/GalerieGrid";
+import TeaserSection from "@/components/galerie/TeaserSection";
 import {
   loadGaleriePage,
   uploadGalerieFiles,
@@ -134,6 +135,8 @@ export default function MeineGalerie() {
           </Link>
         </div>
       </div>
+
+      <TeaserSection />
 
       <GalerieDropZone onUpload={upload} busy={busy} />
 
